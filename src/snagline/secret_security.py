@@ -495,7 +495,7 @@ def redact_mapping(
 ) -> dict[str, Any]:
     """Recursively redact secrets across dictionary values."""
     if not isinstance(mapping, Mapping):
-        return {}
+        raise ValueError(f"payload must be a mapping; got {type(mapping).__name__}")
 
     cfg = config or SecretSecurityConfig()
     return {k: _redact_value(v, mask, cfg) for k, v in mapping.items()}

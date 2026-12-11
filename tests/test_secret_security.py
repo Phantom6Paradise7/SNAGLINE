@@ -512,7 +512,12 @@ def test_edge_cases_and_coverage_branches() -> None:
     assert inspect_tool_input("not_a_dict") == ()  # type: ignore[arg-type]
     assert redact_secrets("") == ""
     assert redact_secrets(None) is None  # type: ignore[arg-type]
-    assert redact_mapping("not_a_dict") == {}  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="payload must be a mapping; got str"):
+        redact_mapping("not_a_dict")  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="payload must be a mapping; got NoneType"):
+        redact_mapping(None)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="payload must be a mapping; got list"):
+        redact_mapping([{"k": "sk-abcdefghijklmnop"}])  # type: ignore[arg-type]
 
     # Tool input with set
     findings = inspect_tool_input({"tokens": {"AKIAIOSFODNN7EXAMPLE"}})
